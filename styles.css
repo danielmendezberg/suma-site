@@ -612,3 +612,16 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   opacity: .3;
 }
 @media (max-width: 62rem) { .hero .frond { opacity: .16; right: -4rem; } }
+
+/* Background roles, grouped: current focus first, then other roles */
+.roles__label {
+  margin-top: 3rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.roles__label + .roles { margin-top: 0.9rem; }
+.roles + .roles__label { margin-top: 2.25rem; }
+.ledger .plate__role { line-height: 1.9; }
