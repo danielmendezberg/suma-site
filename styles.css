@@ -663,3 +663,6 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
 .whois { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); max-width: 62ch; }
 .whois__name { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
 .whois__role { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+
+/* Two-sentence headline in the narrow left column: keep each sentence together */
+.h2--two { font-size: clamp(2rem, 3.3vw, 2.85rem); text-wrap: balance; }
