@@ -1,8 +1,0 @@
-{
-  "name": "suma-site",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@vercel/functions": "^2.0.0"
-  }
-}
