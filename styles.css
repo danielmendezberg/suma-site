@@ -654,3 +654,7 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
 
 /* A stat that lists several short items, one per line */
 .stat .stat__list { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.35; }
+
+/* Brand tiles: centre the description and roles under the centred name */
+.ledger article:not(.ledger__more) .plate__desc,
+.ledger article:not(.ledger__more) .plate__role { text-align: center; text-wrap: balance; }
