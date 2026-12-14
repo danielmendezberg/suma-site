@@ -587,3 +587,16 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   .ledger article:not(.ledger__more) + article:not(.ledger__more)::before { display: none; }
   .ledger article:not(.ledger__more) + article:not(.ledger__more) { border-top: 1px solid var(--rule); }
 }
+
+/* Keep every brand column on the same lines: name, description, role */
+.ledger article:not(.ledger__more) {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.ledger .mark h3 { white-space: nowrap; font-size: clamp(1.7rem, 2.55vw, 2.35rem); }
+.ledger article:not(.ledger__more) .plate__desc { margin-top: 0; }
+.ledger article:not(.ledger__more) .plate__role { align-self: start; }
+@media (max-width: 62rem) { .ledger .mark h3 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); } }
+@media (max-width: 40rem) { .ledger .mark h3 { font-size: 2.4rem; } }
