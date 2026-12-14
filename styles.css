@@ -514,7 +514,8 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   margin-bottom: 1.4rem;
   padding: 1.5rem;
   overflow: hidden;
-  background: var(--green);
+  background: #FBF9F5;
+  border: 1px solid var(--rule);
   cursor: default;
   outline-offset: 3px;
 }
@@ -527,7 +528,7 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   letter-spacing: -0.005em;
   text-align: center;
   text-wrap: balance;
-  color: var(--brass);
+  color: var(--chalk-ink);
 }
 .mark__img {
   position: absolute;
