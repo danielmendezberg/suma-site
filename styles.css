@@ -515,7 +515,6 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   padding: 1.5rem;
   overflow: hidden;
   background: transparent;
-  border: 1px solid var(--rule);
   cursor: default;
   outline-offset: 3px;
 }
@@ -565,4 +564,24 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
 @media (max-width: 40rem) {
   .mark { aspect-ratio: 3 / 2; }
   .ledger .mark h3 { font-size: 2.4rem; }
+}
+
+/* Thin dividers between the brand tiles instead of outlines */
+.ledger { --gap: clamp(1.25rem, 2.5vw, 2.25rem); column-gap: var(--gap); border-top: 1px solid var(--rule); }
+.ledger article:not(.ledger__more) { position: relative; padding-top: 1rem; }
+.ledger article:not(.ledger__more) + article:not(.ledger__more)::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--gap) / -2);
+  width: 1px;
+  background: var(--rule);
+}
+@media (max-width: 62rem) {
+  .ledger article:nth-child(3)::before { display: none; }
+  .ledger article:nth-child(n+3):not(.ledger__more) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 40rem) {
+  .ledger article:not(.ledger__more) + article:not(.ledger__more)::before { display: none; }
+  .ledger article:not(.ledger__more) + article:not(.ledger__more) { border-top: 1px solid var(--rule); }
 }
