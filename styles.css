@@ -471,8 +471,6 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   .pillars article:nth-child(3) { padding-left: 0; border-left: 0; }
   .pillars article:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 2rem; }
   .ledger { grid-template-columns: repeat(2, 1fr); }
-  .ledger article:nth-child(3) { padding-left: 0; border-left: 0; }
-  .ledger article:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .frond { opacity: .6; }
 }
 
@@ -522,4 +520,31 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
 }
 @media (max-width: 40rem) {
   .ledger article:not(:has(.ledger__img))::before { display: none; }
+}
+
+/* Five brands in the photo row; "& more" closes it as a single line */
+.ledger { grid-template-columns: repeat(5, 1fr); }
+.ledger h3 { font-size: 1.45rem; }
+.ledger .ledger__more {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-left: 0;
+  border-top: 1px solid var(--rule);
+}
+.ledger article.ledger__more:not(:has(.ledger__img))::before { display: none; }
+.ledger .ledger__more h3 { white-space: nowrap; }
+.ledger .ledger__more .plate__desc { margin-top: 0; }
+@media (min-width: 40.0625rem) and (max-width: 62rem) {
+  .ledger { grid-template-columns: repeat(3, 1fr); }
+  .ledger article:nth-child(4) { padding-left: 0; border-left: 0; }
+  .ledger article:nth-child(4), .ledger article:nth-child(5) { border-top: 1px solid var(--rule); }
+  .ledger__img,
+  .ledger article:not(:has(.ledger__img))::before { height: clamp(12rem, 30vw, 19rem); }
+}
+@media (max-width: 40rem) {
+  .ledger { grid-template-columns: 1fr; }
+  .ledger .ledger__more { flex-direction: column; gap: 0.3rem; }
 }
