@@ -269,14 +269,15 @@ h3 {
 
 .frond {
   position: absolute;
-  right: -3rem;
+  right: -5rem;
   top: 50%;
   width: min(34vw, 26rem);
-  aspect-ratio: 306 / 471;
+  aspect-ratio: 360 / 520;
   transform: translateY(-50%) rotate(8deg);
-  background: var(--green-raised);
-  -webkit-mask: url("assets/frond.png") center / contain no-repeat;
-  mask: url("assets/frond.png") center / contain no-repeat;
+  background: var(--brass);
+  opacity: .22;
+  -webkit-mask: url("assets/frond-line.svg") center / contain no-repeat;
+  mask: url("assets/frond-line.svg") center / contain no-repeat;
   pointer-events: none;
 }
 
@@ -471,7 +472,7 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   .pillars { grid-template-columns: repeat(2, 1fr); }
   .pillars article:nth-child(3) { padding-left: 0; border-left: 0; }
   .pillars article:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 2rem; }
-  .frond { opacity: .6; }
+  .frond { opacity: .18; }
 }
 
 @media (max-width: 40rem) {
