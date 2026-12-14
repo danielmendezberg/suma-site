@@ -514,7 +514,7 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   margin-bottom: 1.4rem;
   padding: 1.5rem;
   overflow: hidden;
-  background: #FBF9F5;
+  background: transparent;
   border: 1px solid var(--rule);
   cursor: default;
   outline-offset: 3px;
