@@ -470,7 +470,6 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   .pillars { grid-template-columns: repeat(2, 1fr); }
   .pillars article:nth-child(3) { padding-left: 0; border-left: 0; }
   .pillars article:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 2rem; }
-  .ledger { grid-template-columns: repeat(2, 1fr); }
   .frond { opacity: .6; }
 }
 
@@ -497,54 +496,40 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   html { scroll-behavior: auto; }
 }
 
-/* Smaller track-record cards: portrait photograph, or the frond holding its place */
-.ledger__img,
-.ledger article:not(:has(.ledger__img))::before {
+/* Track record: four brands, square photographs, "& more" closing the row */
+.ledger {
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 0;
+}
+.ledger article,
+.ledger article + article { padding: 0 0 2.25rem; border-left: 0; }
+.ledger__img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  margin-bottom: 1.5rem;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin-bottom: 1.4rem;
 }
-.ledger__img { object-fit: cover; }
-.ledger article:not(:has(.ledger__img))::before {
-  content: "";
-  background: var(--chalk-rule);
-  -webkit-mask: url("assets/frond.png") center / auto 46% no-repeat;
-  mask: url("assets/frond.png") center / auto 46% no-repeat;
-}
-/* Columns differ slightly in width, so fix the height to keep the names on one line */
-@media (min-width: 40.0625rem) {
-  .ledger__img,
-  .ledger article:not(:has(.ledger__img))::before { aspect-ratio: auto; height: clamp(12rem, 21vw, 19rem); }
-}
-@media (max-width: 40rem) {
-  .ledger article:not(:has(.ledger__img))::before { display: none; }
-}
-
-/* Five brands in the photo row; "& more" closes it as a single line */
-.ledger { grid-template-columns: repeat(5, 1fr); }
-.ledger h3 { font-size: 1.45rem; }
-.ledger .ledger__more {
+.ledger h3 { font-size: 1.55rem; }
+.ledger .ledger__more,
+.ledger article + .ledger__more {
   grid-column: 1 / -1;
   display: flex;
   align-items: baseline;
   gap: 1rem;
   padding: 1.25rem 0;
-  border-left: 0;
   border-top: 1px solid var(--rule);
 }
-.ledger article.ledger__more:not(:has(.ledger__img))::before { display: none; }
 .ledger .ledger__more h3 { white-space: nowrap; }
 .ledger .ledger__more .plate__desc { margin-top: 0; }
-@media (min-width: 40.0625rem) and (max-width: 62rem) {
-  .ledger { grid-template-columns: repeat(3, 1fr); }
-  .ledger article:nth-child(4) { padding-left: 0; border-left: 0; }
-  .ledger article:nth-child(4), .ledger article:nth-child(5) { border-top: 1px solid var(--rule); }
-  .ledger__img,
-  .ledger article:not(:has(.ledger__img))::before { height: clamp(12rem, 30vw, 19rem); }
+@media (max-width: 62rem) {
+  .ledger { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 40rem) {
   .ledger { grid-template-columns: 1fr; }
-  .ledger .ledger__more { flex-direction: column; gap: 0.3rem; }
+  .ledger article, .ledger article + article { border-top: 0; }
+  .ledger .ledger__more, .ledger article + .ledger__more { flex-direction: column; gap: 0.3rem; border-top: 1px solid var(--rule); }
 }
