@@ -517,7 +517,9 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   padding: 1.5rem;
   overflow: hidden;
   background: transparent;
-  cursor: default;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
   outline-offset: 3px;
 }
 .ledger .mark h3 {
