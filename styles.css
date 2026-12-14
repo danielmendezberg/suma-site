@@ -651,3 +651,6 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   .quote + .quote::before { display: none; }
   .quote + .quote { border-top: 1px solid var(--rule); }
 }
+
+/* A stat that lists several short items, one per line */
+.stat .stat__list { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.35; }
