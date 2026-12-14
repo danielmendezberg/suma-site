@@ -505,15 +505,43 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
 }
 .ledger article,
 .ledger article + article { padding: 0 0 2.25rem; border-left: 0; }
-.ledger__img {
-  display: block;
-  width: 100%;
-  height: auto;
+/* Brand tile: the name set as an italic wordmark; the product photo fades in on hover or tap */
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
   margin-bottom: 1.4rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: var(--green);
+  cursor: default;
+  outline-offset: 3px;
 }
-.ledger h3 { font-size: 1.55rem; }
+.ledger .mark h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--brass);
+}
+.mark__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.mark:hover .mark__img,
+.mark:focus .mark__img { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .mark__img { transition: none; } }
+
 .ledger .ledger__more,
 .ledger article + .ledger__more {
   grid-column: 1 / -1;
@@ -532,4 +560,8 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   .ledger { grid-template-columns: 1fr; }
   .ledger article, .ledger article + article { border-top: 0; }
   .ledger .ledger__more, .ledger article + .ledger__more { flex-direction: column; gap: 0.3rem; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 40rem) {
+  .mark { aspect-ratio: 3 / 2; }
+  .ledger .mark h3 { font-size: 2.4rem; }
 }
