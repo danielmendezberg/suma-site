@@ -499,17 +499,6 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   html { scroll-behavior: auto; }
 }
 
-/* Featured plate with no photograph yet: hold the same space with the frond */
-.plate:not(:has(.plate__img))::before {
-  content: "";
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--green-raised);
-  -webkit-mask: url("assets/frond.png") center / auto 62% no-repeat;
-  mask: url("assets/frond.png") center / auto 62% no-repeat;
-}
-
 /* Smaller track-record cards: portrait photograph, or the frond holding its place */
 .ledger__img,
 .ledger article:not(:has(.ledger__img))::before {
