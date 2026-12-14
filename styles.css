@@ -509,3 +509,28 @@ a:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
   -webkit-mask: url("assets/frond.png") center / auto 62% no-repeat;
   mask: url("assets/frond.png") center / auto 62% no-repeat;
 }
+
+/* Smaller track-record cards: portrait photograph, or the frond holding its place */
+.ledger__img,
+.ledger article:not(:has(.ledger__img))::before {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.5rem;
+}
+.ledger__img { object-fit: cover; }
+.ledger article:not(:has(.ledger__img))::before {
+  content: "";
+  background: var(--chalk-rule);
+  -webkit-mask: url("assets/frond.png") center / auto 46% no-repeat;
+  mask: url("assets/frond.png") center / auto 46% no-repeat;
+}
+/* Columns differ slightly in width, so fix the height to keep the names on one line */
+@media (min-width: 40.0625rem) {
+  .ledger__img,
+  .ledger article:not(:has(.ledger__img))::before { aspect-ratio: auto; height: clamp(12rem, 21vw, 19rem); }
+}
+@media (max-width: 40rem) {
+  .ledger article:not(:has(.ledger__img))::before { display: none; }
+}
