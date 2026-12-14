@@ -355,12 +355,18 @@ h3 {
   border: 1px solid var(--rule);
 }
 
+.plates { background: var(--green-rule); border: 0; }
+
 .plate {
+  --muted: #b9bbb3;
+  --accent: var(--brass);
+  --rule: var(--green-rule);
   display: flex;
   flex-direction: column;
   min-height: 19rem;
   padding: clamp(1.75rem, 3.5vw, 2.75rem);
-  background: var(--raised);
+  background: var(--green);
+  color: var(--limestone);
 }
 
 .plate__tag {
@@ -395,6 +401,8 @@ h3 {
 .ledger {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 
